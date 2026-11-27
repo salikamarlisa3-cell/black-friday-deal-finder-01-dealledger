@@ -34,7 +34,20 @@ function fillSelect(id, values, allLabel) {
   return sel;
 }
 
+function writeHash() {
+  const p = new URLSearchParams();
+  if (state.query) p.set("q", state.query);
+  if (state.category !== "all") p.set("cat", state.category);
+  if (state.store !== "all") p.set("store", state.store);
+  if (state.verdict !== "all") p.set("verdict", state.verdict);
+  if (state.minDiscount) p.set("min", String(state.minDiscount));
+  if (state.sort !== "verdict") p.set("sort", state.sort);
+  const s = p.toString();
+  history.replaceState(null, "", s ? "#" + s : location.pathname);
+}
+
 function refresh() {
+  writeHash();
   const shown = applyState(DEALS, state);
   renderGrid(document.getElementById("grid"), shown);
   renderSummary(document.getElementById("summary"), shown.length, DEALS.length, storesOf(DEALS).length);
