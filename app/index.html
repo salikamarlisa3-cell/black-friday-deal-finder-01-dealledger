@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealLedger — Black Friday 2026, checked by hand</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="logo">DL</span>
+    <div>
+      <h1>DealLedger</h1>
+      <p class="tagline">Black Friday &amp; Cyber Monday 2026 — every price read and checked, none copied blind.</p>
+    </div>
+  </div>
+  <p id="summary" class="summary"></p>
+</header>
+
+<section class="controls" aria-label="Deal filters">
+  <label class="search-label">Search
+    <input id="search" type="search" placeholder="Try Sony, OLED, Kindle..." autocomplete="off">
+  </label>
+  <label>Category
+    <select id="category"></select>
+  </label>
+  <label>Store
+    <select id="store"></select>
+  </label>
+  <label>Verdict
+    <select id="verdict"></select>
+  </label>
+  <label>Min. discount
+    <select id="min-discount">
+      <option value="0">Any</option>
+      <option value="20">20%+</option>
+      <option value="40">40%+</option>
+      <option value="50">50%+</option>
+    </select>
+  </label>
+  <label>Sort
+    <select id="sort">
+      <option value="verdict">Verdict first</option>
+      <option value="pct">Biggest % off</option>
+      <option value="saved">Biggest $ saved</option>
+      <option value="price">Lowest price</option>
+    </select>
+  </label>
+</section>
+
+<main id="grid" class="grid" aria-live="polite"></main>
+
+<footer class="colophon">
+  <h2>How this ledger works</h2>
+  <p>Each deal was read on Fri, Nov 27, 2026 at the store named on its card or in a deals
+  roundup that names that store; the source is printed on the card. The discount is computed
+  from the two prices shown, never typed separately. The verdict is our honest call: a
+  <strong>New low</strong> beats every price we have seen for the product, a <strong>Strong deal</strong>
+  cuts well past its usual sale price, a <strong>Good price</strong> is fair but not a record, a
+  <strong>Routine sale</strong> is a small or everyday discount, and a <strong>List-price trap</strong>
+  warns that the store raised the list price so the percentage flatters the deal. Prices move
+  fast on Black Friday — the store link on each card shows today's number.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

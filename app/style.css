@@ -1,0 +1,169 @@
+/* DealLedger: a ledger-book look — ink on paper, one amber pencil for prices.
+   No frameworks, no webfonts: the first load is these few kilobytes only. */
+
+:root {
+  --paper: #faf6ee;
+  --ink: #1d1a14;
+  --muted: #6f675a;
+  --line: #ddd2bd;
+  --amber: #b25f00;
+  --amber-soft: #fdeed3;
+  --green: #1e6b34;
+  --red: #a02318;
+  --card: #fffdf8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.45;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: end;
+  justify-content: space-between;
+  padding: 22px 20px 14px;
+  border-bottom: 3px double var(--ink);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.brand { display: flex; gap: 14px; align-items: center; }
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: bold;
+  font-size: 22px;
+  letter-spacing: 1px;
+  border-radius: 4px;
+}
+
+h1 { margin: 0; font-size: 34px; letter-spacing: 0.5px; }
+.tagline { margin: 2px 0 0; color: var(--muted); font-style: italic; }
+.summary { margin: 0; color: var(--muted); font-size: 14px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: end;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 20px 4px;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.controls input, .controls select {
+  font: inherit;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+
+.search-label { flex: 1 1 220px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 14px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 20px 8px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card.verdict-new-low { border-top-color: var(--green); }
+.card.verdict-strong { border-top-color: var(--amber); }
+.card.verdict-trap { border-top-color: var(--red); }
+
+.card-top { display: flex; justify-content: space-between; font-size: 12px; }
+.tag { text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.store { font-weight: bold; }
+
+.product { margin: 0; font-size: 17px; line-height: 1.3; }
+
+.prices { display: flex; align-items: baseline; gap: 10px; }
+.sale { font-size: 27px; font-weight: bold; color: var(--amber); }
+.was { color: var(--muted); text-decoration: line-through; }
+.off { background: var(--amber-soft); color: var(--amber); font-weight: bold; padding: 1px 7px; border-radius: 10px; font-size: 14px; }
+.saved { margin: 0; color: var(--muted); font-size: 13px; }
+
+.verdict { display: flex; gap: 8px; align-items: flex-start; }
+.badge {
+  flex: none;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.verdict-new-low .badge { background: var(--green); }
+.verdict-strong .badge { background: var(--amber); }
+.verdict-trap .badge { background: var(--red); }
+.evidence { font-size: 13px; color: #453e31; }
+
+.also { margin: 0; font-size: 13px; font-style: italic; color: var(--muted); }
+
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+}
+.go { color: var(--amber); font-weight: bold; text-decoration: none; }
+.go:hover { text-decoration: underline; }
+.checked { font-size: 12px; color: var(--muted); }
+
+.empty { grid-column: 1 / -1; font-style: italic; color: var(--muted); padding: 30px 0; text-align: center; }
+
+.colophon { max-width: 1240px; margin: 0 auto; padding: 10px 20px 30px; color: #453e31; }
+.colophon h2 { font-size: 19px; margin-bottom: 6px; }
+.colophon p { max-width: 78ch; font-size: 14.5px; }
+
+@media (max-width: 560px) {
+  h1 { font-size: 27px; }
+  .masthead { padding: 16px 14px 10px; }
+  .controls, .grid, .colophon { padding-left: 14px; padding-right: 14px; }
+  .grid { grid-template-columns: 1fr; }
+  .controls label { flex: 1 1 42%; }
+  .search-label { flex-basis: 100%; }
+}
